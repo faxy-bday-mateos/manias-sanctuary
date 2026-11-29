@@ -847,8 +847,11 @@ a:focus-visible {
 
 .destination--garden + .destination-footer { display:none; }
 .destination--reel + .destination-footer { display:none; }
+.destination--postoffice + .destination-footer { display:none; }
 .destination.destination--reel { min-height:100svh; padding:0; overflow:hidden; background:#efe8da; }
 .photo-reel-iframe { display:block; width:100%; height:calc(100svh - 3.5rem); min-height:420px; border:0; background:#efe8da; }
+.destination.destination--postoffice { min-height:100svh; padding:0; overflow:hidden; background:#dfcfab; }
+.post-office-iframe { display:block; width:100%; height:calc(100svh - 3.5rem); min-height:calc(100svh - 3.5rem); border:0; background:#dfcfab; }
 .garden-panel { position:relative; min-height:100svh; overflow:hidden; isolation:isolate; padding:5.4rem 1.25rem 1.25rem; color:#fff8e9; background:linear-gradient(180deg,#1d3043 0%,#385b5c 48%,#718265 100%); }
 .garden-landscape { position:absolute; z-index:0; inset:0; overflow:hidden; pointer-events:none; background:radial-gradient(ellipse at 50% 30%,#60747c66,transparent 58%),linear-gradient(180deg,transparent 56%,#d1b37833 100%); }
 .garden-moon { position:absolute; top:12%; right:15%; width:clamp(3.2rem,7vw,5.7rem); aspect-ratio:1; border-radius:50%; background:#f3dfb7; box-shadow:0 0 42px 12px #f3dfb755; }

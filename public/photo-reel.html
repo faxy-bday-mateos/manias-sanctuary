@@ -107,7 +107,7 @@ h1 em{ font-weight:420; }
    3. THE REEL
    ============================================================ */
 .reel{
-  --n:8;                 /* frame count, set from JS   */
+  --n:11;                /* frame count, set from JS   */
   --strip-w:86%;         /* strip width vs the gate    */
   height:calc((var(--n) - 1) * 112vh + 100vh);
 }
@@ -388,9 +388,9 @@ h1 em{ font-weight:420; }
 
   <section class="intro">
     <p class="overline">A little birthday keepsake</p>
-    <h1>Seven moments to <em>keep close.</em></h1>
+    <h1>Ten moments to <em>keep close.</em></h1>
     <p class="lede">
-      Seven photographs held in one little roll. Scroll slowly — each frame has its
+      Ten photographs held in one little roll. Scroll slowly — each frame has its
       moment, and a birthday wish is waiting at the end.
     </p>
     <div class="cue" aria-hidden="true">
@@ -404,7 +404,7 @@ h1 em{ font-weight:420; }
     <h2 class="sr-only">Photo reel</h2>
 
     <div class="reel-stage" role="region" aria-roledescription="carousel"
-         aria-label="Birthday photo reel with seven photos and a keepsake. Use the arrow keys to move between frames."
+         aria-label="Birthday photo reel with ten photos and a keepsake. Use the arrow keys to move between frames."
          tabindex="0">
 
       <div class="reel-hang">
@@ -434,7 +434,7 @@ h1 em{ font-weight:420; }
             </div>
 
             <div class="reel-plate reel-plate--bottom">
-              <span class="reel-count">01 / 08</span>
+              <span class="reel-count">01 / 11</span>
               <span class="reel-caption"></span>
               <span class="reel-ticks" aria-hidden="true"></span>
             </div>
@@ -492,53 +492,74 @@ h1 em{ font-weight:420; }
    ================================================================ */
 const PHOTOS = [
   {
-    src:'images/roll-12/frame-01.jpg', w:1200, h:800, shape:'landscape',
+    src:'images/roll-12/frame-01.jpg', w:960, h:1280, shape:'portrait',
     alt:'Birthday photo 1 for Manuu',
     caption:'A moment to remember',
     note:'A little moment, kept close.',
     tilt:-0.8, shift:-6, tone:'plain', edge:'plain', tape:'left', noteTilt:-1.4,
   },
   {
-    src:'images/roll-12/frame-02.jpg', w:800, h:1200, shape:'portrait',
+    src:'images/roll-12/frame-02.jpg', w:960, h:1280, shape:'portrait',
     alt:'Birthday photo 2 for Manuu',
     caption:'A smile worth keeping',
     note:'Hope this one brings back a smile.',
     tilt:0.9, shift:7, tone:'warm', edge:'plain', tape:'both', noteTilt:-0.7,
   },
   {
-    src:'images/roll-12/frame-03.jpg', w:1200, h:800, shape:'landscape',
+    src:'images/roll-12/frame-03.jpg', w:1280, h:960, shape:'landscape',
     alt:'Birthday photo 3 for Manuu',
     caption:'Somewhere in your story',
     note:'Some days deserve another look.',
     tilt:-0.5, shift:3, tone:'plain', edge:'deckle', noteTilt:-1.1,
   },
   {
-    src:'images/roll-12/frame-04.jpg', w:1000, h:1000, shape:'square',
+    src:'images/roll-12/frame-04.jpg', w:960, h:1280, shape:'portrait',
     alt:'Birthday photo 4 for Manuu',
     caption:'A little piece of joy',
     note:'A small part of a very special story.',
     tilt:1.2, shift:-5, tone:'aged', edge:'plain', tape:'right', corners:true, noteTilt:-0.9,
   },
   {
-    src:'images/roll-12/frame-05.jpg', w:800, h:1200, shape:'portrait',
+    src:'images/roll-12/frame-05.jpg', w:960, h:1280, shape:'portrait',
     alt:'Birthday photo 5 for Manuu',
     caption:'One to keep near your heart',
     note:'Keep this one close.',
     tilt:-1.1, shift:6, tone:'plain', edge:'plain', tape:'left', noteTilt:-1.3,
   },
   {
-    src:'images/roll-12/frame-06.jpg', w:1200, h:800, shape:'landscape',
+    src:'images/roll-12/frame-06.jpg', w:960, h:1280, shape:'portrait',
     alt:'Birthday photo 6 for Manuu',
     caption:'A lovely little memory',
     note:'May the good feeling stay.',
     tilt:0.6, shift:-4, tone:'warm', edge:'plain', noteTilt:-0.6,
   },
   {
-    src:'images/roll-12/frame-07.jpg', w:800, h:1200, shape:'portrait',
+    src:'images/roll-12/frame-07.jpg', w:960, h:1280, shape:'portrait',
     alt:'Birthday photo 7 for Manuu',
-    caption:'The last frame on the roll',
+    caption:'A moment to look back on',
     note:'One more memory to carry with you.',
     tilt:-0.7, shift:2, tone:'aged', edge:'plain', tape:'right', noteTilt:-1.2,
+  },
+  {
+    src:'images/roll-12/frame-08.jpg', w:960, h:1280, shape:'portrait',
+    alt:'Birthday photo 8 for Manuu',
+    caption:'Another lovely moment',
+    note:'Keep a little space for joy.',
+    tilt:0.8, shift:-4, tone:'warm', edge:'plain', tape:'center', noteTilt:-0.8,
+  },
+  {
+    src:'images/roll-12/frame-09.jpg', w:960, h:1280, shape:'portrait',
+    alt:'Birthday photo 9 for Manuu',
+    caption:'A day made brighter',
+    note:'May this memory always feel warm.',
+    tilt:-0.9, shift:5, tone:'aged', edge:'plain', corners:true, noteTilt:-1.2,
+  },
+  {
+    src:'images/roll-12/frame-10.jpg', w:960, h:1280, shape:'portrait',
+    alt:'Birthday photo 10 for Manuu',
+    caption:'One more for your keepsake roll',
+    note:'Here is to all the good still ahead.',
+    tilt:0.65, shift:-3, tone:'plain', edge:'plain', tape:'right', noteTilt:-0.6,
   },
 ];
 

@@ -23,6 +23,7 @@ const pages = [
   { id: 'organs', title: '100 Things I Appreciate About You', hint: 'A little book of details and qualities I appreciate about you.', icon: '❀' },
   { id: 'seasons', title: 'Four Seasons Supremacy', hint: 'Explore four seasonal skies with weather, wind, and light controls.', icon: '❄' },
   { id: 'openwhen', title: 'Open When…', hint: 'A few kind words for the days you need them.', icon: '✉' },
+  { id: 'reel', title: 'The Photo Reel', hint: 'Let a hanging film roll unfold one memory at a time.', icon: '▤' },
 ] as const
 const worldPages = pages
 const birthdayWorldPhrases = [
@@ -210,7 +211,7 @@ function App() {
         </div>
       ) : <>
         <div className={`destination destination--${page}`}>
-        {page !== 'sky' && page !== 'seasons' && page !== 'garden' && page !== 'note' && page !== 'wishes' && page !== 'organs' && page !== 'openwhen' && page !== 'admin' && <div className="destination__heading"><p className="eyebrow">A birthday place for Manuu</p><h1>{activeTitle}</h1></div>}
+        {page !== 'sky' && page !== 'seasons' && page !== 'garden' && page !== 'note' && page !== 'wishes' && page !== 'organs' && page !== 'openwhen' && page !== 'reel' && page !== 'admin' && <div className="destination__heading"><p className="eyebrow">A birthday place for Manuu</p><h1>{activeTitle}</h1></div>}
           {page === 'sky' && <iframe
             ref={observatoryFrame}
             className="observatory-iframe"
@@ -229,6 +230,11 @@ function App() {
           {page === 'wishes' && <HundredWishes />}
           {page === 'organs' && <HundredOrgans />}
           {page === 'openwhen' && <OpenWhenLetters />}
+          {page === 'reel' && <iframe
+            className="photo-reel-iframe"
+            title="The hanging photo reel"
+            src="/photo-reel.html"
+          />}
           {page === 'admin' && (
             <Suspense fallback={<p role="status">Loading admin dashboard…</p>}>
               <AdminActivity />

@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Manuu — The Photo Reel</title>
+<meta name="description" content="A birthday photo reel for Manuu, unfolding one frame at a time and ending with a handwritten keepsake.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=IBM+Plex+Mono:wght@400;500;600&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   1. TOKENS — edit these to match your site's palette/fonts
+   ============================================================ */
+:root{
+  --wall:      #efe8da;   /* page background               */
+  --wall-deep: #e5dcc8;   /* behind the strip, in the gate */
+  --paper:     #f8f3e6;   /* the strip itself              */
+  --mat:       #f3ecdc;   /* frame mat board               */
+  --ink:       #2a241b;
+  --ink-60:    rgba(42,36,27,.62);
+  --ink-40:    rgba(42,36,27,.42);
+  --ink-25:    rgba(42,36,27,.25);
+  --ink-12:    rgba(42,36,27,.12);
+  --graphite:  #4b4336;   /* pencil for handwritten notes   */
+  --accent:    #a63a22;   /* darkroom red — used sparingly  */
+  --frame:     #3a3126;   /* walnut frame                   */
+  --serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --mono:  "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --hand:  "Caveat", "Segoe Print", "Bradley Hand", cursive;
+}
+
+/* ============================================================
+   2. HOST PAGE (calm, uncluttered — swap for your own chrome)
+   ============================================================ */
+*{ box-sizing:border-box; }
+html{ -webkit-text-size-adjust:100%; }
+@media (prefers-reduced-motion: no-preference){ html{ scroll-behavior:smooth; } }
+body{
+  margin:0; background:var(--wall); color:var(--ink);
+  font-family:var(--serif); -webkit-font-smoothing:antialiased;
+}
+/* faint film grain over everything */
+body::after{
+  content:""; position:fixed; inset:0; z-index:60; pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity:.06; mix-blend-mode:multiply;
+}
+::selection{ background:rgba(166,58,34,.22); }
+a:focus-visible, button:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
+.sr-only{
+  position:absolute; width:1px; height:1px; margin:-1px; padding:0;
+  clip:rect(0 0 0 0); clip-path:inset(50%); overflow:hidden; white-space:nowrap; border:0;
+}
+
+.site-head{ display:flex; justify-content:space-between; align-items:center; padding:22px 6vw; }
+.brand{ display:inline-flex; align-items:baseline; gap:10px; color:var(--ink); text-decoration:none; }
+.brand svg{ align-self:center; }
+.brand b{ font:600 16px/1 var(--serif); }
+.brand small{ font:400 10px/1 var(--mono); letter-spacing:.18em; text-transform:uppercase; color:var(--ink-40); }
+.site-nav{ display:flex; gap:26px; }
+.site-nav a{
+  font:500 11px/1 var(--mono); letter-spacing:.16em; text-transform:uppercase;
+  color:var(--ink-60); text-decoration:none; padding:6px 0;
+  border-bottom:1px solid transparent; transition:color .15s, border-color .15s;
+}
+.site-nav a:hover{ color:var(--ink); border-color:var(--accent); }
+
+.intro{
+  min-height:74vh; min-height:74svh; max-width:1200px; margin-inline:auto;
+  display:grid; align-content:center; padding:clamp(48px,10vh,120px) 6vw;
+}
+.overline{
+  display:flex; align-items:center; gap:14px; margin:0 0 26px;
+  font:500 11px/1 var(--mono); letter-spacing:.28em; text-transform:uppercase; color:var(--accent);
+}
+.overline::before{ content:""; width:34px; height:1px; background:var(--accent); }
+h1{
+  margin:0; font-size:clamp(2.7rem, 6.6vw, 5.6rem); font-weight:450;
+  line-height:1.04; letter-spacing:-.015em; max-width:16ch;
+}
+h1 em{ font-weight:420; }
+.lede{ margin:28px 0 0; max-width:52ch; font-size:17px; line-height:1.65; color:var(--ink-60); }
+.cue{ margin-top:56px; display:flex; flex-direction:column; align-items:flex-start; gap:12px; }
+.cue__label{ font:500 10px/1 var(--mono); letter-spacing:.22em; text-transform:uppercase; color:var(--ink-40); }
+.cue__track{ position:relative; width:1px; height:52px; background:var(--ink-12); overflow:hidden; }
+.cue__dot{
+  position:absolute; left:-1.5px; top:-6px; width:4px; height:4px; border-radius:50%;
+  background:var(--accent); animation:cueDrop 2.4s cubic-bezier(.4,0,.2,1) infinite;
+}
+@keyframes cueDrop{
+  0%{ transform:translateY(0); opacity:0; } 15%{ opacity:1; }
+  70%{ opacity:1; } 100%{ transform:translateY(60px); opacity:0; }
+}
+
+.outro{ padding:18vh 6vw; text-align:center; }
+.outro p{ margin:0; font:italic 400 20px/1.6 var(--serif); color:var(--ink-60); }
+.colophon{
+  border-top:1px solid var(--ink-12); padding:28px 6vw 40px;
+  display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px 24px;
+  font:400 11px/1.7 var(--mono); letter-spacing:.06em; color:var(--ink-60);
+}
+.colophon a{ color:inherit; text-decoration:none; border-bottom:1px solid var(--ink-25); }
+.colophon a:hover{ color:var(--accent); border-color:var(--accent); }
+
+/* ============================================================
+   3. THE REEL
+   ============================================================ */
+.reel{
+  --n:8;                 /* frame count, set from JS   */
+  --strip-w:86%;         /* strip width vs the gate    */
+  height:calc((var(--n) - 1) * 112vh + 100vh);
+}
+@supports (height:100svh){
+  .reel{ height:calc((var(--n) - 1) * 112svh + 100svh); }
+}
+.reel-stage{
+  position:sticky; top:0; height:100vh; height:100svh;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:clamp(12px, 2.4vh, 24px); padding:clamp(10px, 2.5vh, 24px) 16px;
+  outline:none;
+}
+
+/* --- the hanging frame -------------------------------------- */
+.reel-hang{
+  --hang-tilt:-0.45deg;
+  position:relative; transform-origin:50% 0; max-width:100%;
+  opacity:0; transform:rotate(var(--hang-tilt)) translateY(16px);
+  transition:opacity .8s ease, transform .9s cubic-bezier(.16,.7,.2,1);
+}
+.reel.is-inview .reel-hang{ opacity:1; transform:rotate(var(--hang-tilt)) translateY(0); }
+.reel-stage:focus-visible .reel-hang{ outline:2px solid var(--accent); outline-offset:10px; }
+
+.reel-wire{ display:block; width:min(74%,360px); height:54px; margin:0 auto -6px; color:#8a7a63; }
+.reel-frame{
+  position:relative; background:var(--frame); padding:13px; border-radius:4px;
+  box-shadow:
+    inset 0 1px 0 rgba(255,246,220,.16), inset 0 -1px 0 rgba(0,0,0,.45),
+    0 1px 0 rgba(255,255,255,.35),
+    0 26px 50px -22px rgba(46,33,14,.55), 0 10px 22px -12px rgba(46,33,14,.4);
+}
+.reel-screw{
+  position:absolute; width:9px; height:9px; border-radius:50%; background:#6b5a45;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.35), inset 0 -1px 1px rgba(0,0,0,.5), 0 1px 1px rgba(0,0,0,.35);
+}
+.reel-screw::after{
+  content:""; position:absolute; left:1.5px; right:1.5px; top:50%; height:1px; margin-top:-.5px;
+  background:#241c11; transform:rotate(var(--slot,25deg));
+}
+.reel-screw--tl{ top:3px; left:3px;  --slot:23deg; }
+.reel-screw--tr{ top:3px; right:3px; --slot:64deg; }
+.reel-screw--bl{ bottom:3px; left:3px;  --slot:80deg; }
+.reel-screw--br{ bottom:3px; right:3px; --slot:12deg; }
+
+.reel-mat{
+  background:var(--mat); padding:clamp(14px,2.6vh,26px) clamp(14px,2.4vw,28px);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.5), inset 0 0 14px rgba(120,100,60,.12);
+}
+.reel-plate{
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+  font:500 10px/1 var(--mono); letter-spacing:.16em; text-transform:uppercase; color:var(--ink-60);
+}
+.reel-plate--top{ margin-bottom:14px; }
+.reel-plate--bottom{ margin-top:16px; }
+.reel-caption{
+  flex:1; text-align:center; min-height:1.4em;
+  font:italic 400 15px/1.4 var(--serif); letter-spacing:0; text-transform:none; color:var(--ink);
+}
+.cap-in{ animation:capIn .45s cubic-bezier(.2,.7,.2,1); }
+@keyframes capIn{ from{ opacity:0; translate:0 6px; } }
+.reel-count{ font-variant-numeric:tabular-nums; }
+.reel-ticks{ display:flex; align-items:center; gap:5px; }
+.reel-tick{ width:2px; height:10px; background:var(--ink-25); transition:height .25s, background .25s; }
+.reel-tick.is-on{ height:16px; background:var(--accent); }
+
+/* --- the gate (window the strip feeds through) --------------- */
+.reel-window{
+  position:relative; overflow:hidden; margin-inline:auto;
+  width:min(520px, calc(100vw - 120px)); height:min(58svh, 560px); min-height:340px;
+  background:var(--wall-deep);
+  outline:1px solid rgba(166,58,34,.55); outline-offset:6px;   /* red mat fillet */
+  box-shadow:inset 0 0 0 1px #c6b998, inset 0 3px 10px rgba(40,30,12,.3), inset 0 -3px 10px rgba(40,30,12,.24);
+}
+@supports not (height:1svh){ .reel-window{ height:min(58vh,560px); } }
+.reel-gate{ position:absolute; left:0; right:0; height:11px; background:var(--frame); z-index:3; }
+.reel-gate--top{ top:0; border-radius:0 0 3px 3px; box-shadow:inset 0 -2px 3px rgba(0,0,0,.4), 0 3px 5px rgba(40,30,12,.28); }
+.reel-gate--bottom{ bottom:0; border-radius:3px 3px 0 0; box-shadow:inset 0 2px 3px rgba(0,0,0,.4), 0 -3px 5px rgba(40,30,12,.28); }
+
+/* --- the paper strip ---------------------------------------- */
+.reel-strip{
+  position:absolute; top:0; left:50%; width:var(--strip-w);
+  background:var(--paper);
+  padding:56svh 28px 56svh 40px;
+  display:flex; flex-direction:column; gap:clamp(44px, 8vh, 88px);
+  box-shadow:0 0 0 1px rgba(130,104,58,.25), 0 14px 34px -6px rgba(56,42,18,.35);
+  will-change:transform;
+}
+@supports not (height:1svh){ .reel-strip{ padding:56vh 28px 56vh 40px; } }
+.reel-end{
+  flex:none; text-align:center;
+  font:500 9px/1 var(--mono); letter-spacing:.3em; color:var(--ink-25);
+}
+.reel-end--tail{ padding-bottom:18px; border-bottom:1px dashed var(--ink-25); }
+.reel-end--leader{ padding-top:18px; border-top:1px dashed var(--ink-25); }
+
+/* --- prints on the strip ------------------------------------ */
+.print{ margin:0; }                                   /* static: rail text anchors to strip */
+.print--landscape{ width:100%; }
+.print--portrait { width:68%; margin-inline:auto; }
+.print--square   { width:82%; margin-inline:auto; }
+.print--card     { width:84%; margin-inline:auto; }
+.print__rail{
+  position:absolute; left:10px; writing-mode:vertical-rl; transform:rotate(180deg);
+  font:500 9px/1 var(--mono); letter-spacing:.22em; color:var(--ink-40); white-space:nowrap;
+}
+.print__paper{
+  position:relative; background:#fbf7ec; padding:10px; border-radius:2px;
+  box-shadow:0 1px 2px rgba(56,42,18,.25), 0 10px 22px -10px rgba(56,42,18,.35);
+  will-change:transform, filter;        /* tilt + shift + "develop" scale set from JS */
+}
+/* paper tone variations */
+.print__paper--warm{ background:#fbf3e1; }
+.print__paper--aged{
+  background:#f4ecd7;
+  box-shadow:0 1px 2px rgba(56,42,18,.28), 0 10px 22px -10px rgba(56,42,18,.35), inset 0 0 22px rgba(140,100,40,.1);
+}
+/* torn deckle edge — the shadow moves into a drop-shadow filter (set from JS) */
+.print__paper--deckle{
+  box-shadow:none;
+  clip-path:polygon(1% 2%,6% .8%,12% 2.2%,19% .6%,27% 2%,34% .5%,43% 1.8%,52% .6%,61% 2.2%,69% .8%,78% 2%,86% .6%,93% 1.8%,99% .8%,99.4% 8%,98% 15%,99.6% 24%,98.2% 33%,99.8% 43%,98% 52%,99.5% 62%,98.2% 71%,99.7% 80%,98.3% 90%,99.5% 97%,94% 99.4%,86% 98%,77% 99.6%,68% 98.2%,59% 99.6%,50% 98%,41% 99.5%,32% 98.2%,23% 99.6%,15% 98.2%,7% 99.4%,.8% 97%,1.8% 88%,.4% 78%,1.9% 68%,.5% 58%,1.8% 48%,.6% 38%,2% 28%,.7% 18%,1.9% 9%);
+}
+/* folded (dog-ear) corner, used on the keepsake card */
+.print__paper--fold::before{          /* notch showing the strip beneath */
+  content:""; position:absolute; right:0; bottom:0; width:26px; height:26px; z-index:2;
+  background:var(--paper); clip-path:polygon(100% 0, 100% 100%, 0 100%);
+}
+.print__paper--fold::after{           /* the folded-over flap */
+  content:""; position:absolute; right:0; bottom:0; width:26px; height:26px; z-index:3;
+  background:#eae2cd; clip-path:polygon(0 0, 100% 0, 0 100%);
+}
+.print__img{ position:relative; overflow:hidden; background:#d9d0bc; }
+.print--landscape .print__img{ aspect-ratio:3/2; }
+.print--portrait  .print__img{ aspect-ratio:2/3; }
+.print--square    .print__img{ aspect-ratio:1/1; }
+.print__img img{ display:block; width:100%; height:100%; object-fit:cover; }
+.print__date{
+  position:absolute; right:8px; bottom:7px; z-index:4;
+  font:600 11px/1 var(--mono); letter-spacing:.06em;
+  color:#e8452b; opacity:.92; text-shadow:0 0 3px rgba(232,69,43,.35);  /* film-stamp bloom */
+}
+/* archival photo-corner mounts */
+.print__mount{ position:absolute; width:15px; height:15px; z-index:3; background:#443a2a; opacity:.92; }
+.print__mount--tl{ top:2px; left:2px;      clip-path:polygon(0 0, 100% 0, 0 100%); }
+.print__mount--tr{ top:2px; right:2px;     clip-path:polygon(0 0, 100% 0, 100% 100%); }
+.print__mount--bl{ bottom:2px; left:2px;   clip-path:polygon(0 0, 0 100%, 100% 100%); }
+.print__mount--br{ bottom:2px; right:2px;  clip-path:polygon(100% 0, 100% 100%, 0 100%); }
+/* graceful state while local image files are still missing */
+.print__img.is-missing{ background:#ece4d1; }
+.print__img.is-missing img{ visibility:hidden; }
+.print__img.is-missing::after{
+  content:""; position:absolute; inset:0;
+  background:repeating-linear-gradient(45deg, rgba(42,36,27,.055) 0 1px, transparent 1px 10px);
+}
+.print__pending{
+  position:absolute; inset:0; z-index:2; display:flex; align-items:center; justify-content:center;
+  padding:14px; text-align:center;
+  font:500 9px/1.7 var(--mono); letter-spacing:.14em; text-transform:uppercase; color:var(--ink-40);
+}
+/* captions + keepsake annotations */
+.print__cap{
+  margin-top:12px; text-align:center;
+  font:italic 400 15px/1.5 var(--serif); color:var(--ink-60);
+}
+.print__num{
+  font:500 11px/1 var(--mono); font-style:normal; letter-spacing:.08em;
+  color:var(--accent); margin-right:3px; vertical-align:1px;
+}
+.print__note{
+  display:block; margin-top:7px; transform:rotate(var(--note-tilt,-1.1deg));
+  font:400 19px/1.3 var(--hand); font-style:normal; color:var(--graphite);
+}
+.print__place{
+  display:block; margin-top:7px; font-style:normal;
+  font:500 9px/1 var(--mono); letter-spacing:.22em; text-transform:uppercase; color:var(--ink-40);
+}
+.print__tape{
+  position:absolute; top:-9px; width:74px; height:22px;
+  background:rgba(213,195,146,.55); mix-blend-mode:multiply;
+  box-shadow:0 1px 2px rgba(70,55,25,.18);
+  clip-path:polygon(4% 0, 96% 6%, 100% 100%, 0 94%);   /* torn ends */
+}
+.print__tape--left  { left:8%;  transform:rotate(-4deg); }
+.print__tape--right { right:8%; transform:rotate(3deg); }
+.print__tape--center{ left:50%; margin-left:-37px; transform:rotate(-2deg); }
+
+/* --- the keepsake card (final frame) ------------------------ */
+.print--card .print__paper{ padding:clamp(22px,4.5vh,38px) clamp(18px,4vw,34px) clamp(18px,3.5vh,30px); }
+.keepsake{
+  position:relative; min-height:min(40svh, 340px); padding:8px 4px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+}
+.keepsake::before{                     /* soft fold crease across the card */
+  content:""; position:absolute; left:2px; right:2px; top:54%; height:1px;
+  background:rgba(90,70,40,.16); box-shadow:0 1px 0 rgba(255,255,255,.65);
+}
+.keepsake > *{ position:relative; }    /* keep type above the crease */
+.keepsake__headline{
+  margin:0; transform:rotate(-1deg);
+  font:600 clamp(26px,4vh,38px)/1.15 var(--hand); color:#40392d;
+}
+.keepsake__flourish{ display:block; width:120px; height:12px; margin:8px auto 0; color:var(--accent); }
+.keepsake__msg{
+  margin:12px auto 0; max-width:30ch;
+  font:400 clamp(17px,2.2vh,21px)/1.5 var(--hand); color:var(--graphite);
+}
+.keepsake__sign{ margin:12px 0 0; transform:rotate(-.6deg); font:400 18px/1.2 var(--hand); color:var(--graphite); }
+.keepsake__meta{
+  margin:14px 0 0;
+  font:500 9px/1 var(--mono); letter-spacing:.24em; text-transform:uppercase; color:var(--ink-40);
+}
+
+/* --- nav & hints -------------------------------------------- */
+.reel-nav{ display:flex; align-items:center; gap:10px; }
+.reel-btn{
+  display:inline-flex; align-items:center; gap:8px; cursor:pointer;
+  font:500 11px/1 var(--mono); letter-spacing:.14em; text-transform:uppercase;
+  color:var(--ink); background:transparent; border:1px solid rgba(42,36,27,.35);
+  padding:11px 16px; border-radius:3px;
+  transition:background .18s, color .18s, border-color .18s, transform .05s;
+}
+.reel-btn:hover:not(:disabled){ background:var(--ink); color:var(--paper); border-color:var(--ink); }
+.reel-btn:active:not(:disabled){ transform:translateY(1px); }
+.reel-btn:disabled{ opacity:.32; cursor:default; }
+.reel-keyhint{
+  font:500 10px/1 var(--mono); letter-spacing:.18em; text-transform:uppercase;
+  color:var(--ink-40); opacity:0; transition:opacity .2s;
+}
+.reel-stage:focus-within .reel-keyhint{ opacity:1; }
+
+/* ============================================================
+   4. RESPONSIVE & MOTION PREFERENCES
+   ============================================================ */
+@media (max-width:640px){
+  .reel{ --strip-w:calc(100% - 14px); }
+  .reel-window{ width:calc(100vw - 48px); height:min(54svh, 480px); min-height:300px; }
+  .reel-frame{ padding:9px; }
+  .reel-mat{ padding:12px 12px 14px; }
+  .reel-strip{ padding:50svh 14px 50svh 26px; }
+  .reel-plate{ font-size:9px; letter-spacing:.12em; }
+  .reel-caption{ font-size:13px; }
+  .reel-wire{ height:40px; }
+  .reel-feedhint{ display:none; }
+  .print__note{ font-size:17px; }
+  .brand small{ display:none; }
+  .site-nav{ gap:16px; }
+}
+@media (max-height:700px){
+  .reel-wire{ height:34px; }
+  .reel-stage{ gap:10px; }
+}
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  .reel-hang{ transition:none; }
+  .cap-in{ animation:none; }
+  .cue__dot{ animation:none; top:46px; opacity:.8; }
+  .reel-tick, .reel-btn, .site-nav a{ transition:none; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <a class="brand" href="#top">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+      <rect x="3" y="4.5" width="18" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <rect x="6.2" y="8" width="11.6" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <g fill="currentColor"><rect x="6.6" y="5.8" width="1.7" height="1.2" rx=".4"/><rect x="11.1" y="5.8" width="1.7" height="1.2" rx=".4"/><rect x="15.6" y="5.8" width="1.7" height="1.2" rx=".4"/><rect x="6.6" y="17" width="1.7" height="1.2" rx=".4"/><rect x="11.1" y="17" width="1.7" height="1.2" rx=".4"/><rect x="15.6" y="17" width="1.7" height="1.2" rx=".4"/></g>
+    </svg>
+    <b>For Manuu</b> <small>a little photo reel</small>
+  </a>
+  <nav class="site-nav" aria-label="Site">
+    <a href="#reel">Photo reel</a>
+    <a href="#colophon">Colophon</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="intro">
+    <p class="overline">A little birthday keepsake</p>
+    <h1>Seven moments to <em>keep close.</em></h1>
+    <p class="lede">
+      Seven photographs held in one little roll. Scroll slowly — each frame has its
+      moment, and a birthday wish is waiting at the end.
+    </p>
+    <div class="cue" aria-hidden="true">
+      <span class="cue__label">Scroll to feed the reel</span>
+      <span class="cue__track"><span class="cue__dot"></span></span>
+    </div>
+  </section>
+
+  <!-- ==================== THE PHOTO REEL ==================== -->
+  <section class="reel" id="reel" data-photo-reel>
+    <h2 class="sr-only">Photo reel</h2>
+
+    <div class="reel-stage" role="region" aria-roledescription="carousel"
+         aria-label="Birthday photo reel with seven photos and a keepsake. Use the arrow keys to move between frames."
+         tabindex="0">
+
+      <div class="reel-hang">
+        <svg class="reel-wire" viewBox="0 0 320 56" aria-hidden="true">
+          <path d="M18 54 L160 7 L302 54" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="160" cy="7" r="3.6" fill="#6f6150"/>
+          <circle cx="160" cy="7" r="3.6" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="1"/>
+        </svg>
+
+        <div class="reel-frame">
+          <span class="reel-screw reel-screw--tl" aria-hidden="true"></span>
+          <span class="reel-screw reel-screw--tr" aria-hidden="true"></span>
+          <span class="reel-screw reel-screw--bl" aria-hidden="true"></span>
+          <span class="reel-screw reel-screw--br" aria-hidden="true"></span>
+
+          <div class="reel-mat">
+            <div class="reel-plate reel-plate--top" aria-hidden="true">
+              <span>35 mm · birthday roll</span>
+              <span class="reel-feedhint">Scroll to feed</span>
+            </div>
+
+            <div class="reel-window">
+              <!-- the strip is built from the config below -->
+              <div class="reel-strip" aria-hidden="true"></div>
+              <span class="reel-gate reel-gate--top" aria-hidden="true"></span>
+              <span class="reel-gate reel-gate--bottom" aria-hidden="true"></span>
+            </div>
+
+            <div class="reel-plate reel-plate--bottom">
+              <span class="reel-count">01 / 08</span>
+              <span class="reel-caption"></span>
+              <span class="reel-ticks" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reel-nav">
+        <button class="reel-btn" type="button" data-dir="-1">
+          <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M7.5 2 3.5 6l4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Prev</span>
+        </button>
+        <span class="reel-keyhint" aria-hidden="true">← → keys work too</span>
+        <button class="reel-btn" type="button" data-dir="1">
+          <span>Next</span>
+          <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M4.5 2 8.5 6l-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <!-- accessible mirror of the visual strip -->
+      <h3 class="sr-only">Frames in this reel</h3>
+      <ol class="sr-only" data-reel-list></ol>
+      <p class="sr-only" data-reel-live aria-live="polite"></p>
+    </div>
+  </section>
+  <!-- ================== /THE PHOTO REEL ==================== -->
+
+  <section class="outro">
+    <p>The roll ends here. May the lovely moments you keep<br>stay close for a long, long time.</p>
+  </section>
+
+</main>
+
+<footer class="colophon" id="colophon">
+  <span>A birthday photo reel, made with care for Manuu.</span>
+  <span>Seven photos and one keepsake · <a href="#top">Back to top</a></span>
+</footer>
+
+<script>
+/* ================================================================
+   ================== EDIT EVERYTHING BELOW =======================
+   Order of PHOTOS = order of the reel. All fields optional except
+   src/w/h/shape/caption. Local paths only — no external images.
+
+   src     your image file (sizes shown are the ideal, any ratio works)
+   shape   'landscape' (3:2) | 'portrait' (2:3) | 'square' (1:1)
+   note    handwritten margin note (omit to leave blank)
+   place   typed archive label under the caption (omit for none)
+   date    red stamp on the print, e.g. '’24·06·14'
+   tilt    degrees the print sits askew      shift  px side offset
+   tape    'left' | 'right' | 'center' | 'both'   (skip on deckle)
+   edge    'plain' | 'deckle'  (torn paper edges)
+   tone    'plain' | 'warm' | 'aged'
+   corners true adds archival photo-corner mounts
+   ================================================================ */
+const PHOTOS = [
+  {
+    src:'images/roll-12/frame-01.jpg', w:1200, h:800, shape:'landscape',
+    alt:'Birthday photo 1 for Manuu',
+    caption:'A moment to remember',
+    note:'A little moment, kept close.',
+    tilt:-0.8, shift:-6, tone:'plain', edge:'plain', tape:'left', noteTilt:-1.4,
+  },
+  {
+    src:'images/roll-12/frame-02.jpg', w:800, h:1200, shape:'portrait',
+    alt:'Birthday photo 2 for Manuu',
+    caption:'A smile worth keeping',
+    note:'Hope this one brings back a smile.',
+    tilt:0.9, shift:7, tone:'warm', edge:'plain', tape:'both', noteTilt:-0.7,
+  },
+  {
+    src:'images/roll-12/frame-03.jpg', w:1200, h:800, shape:'landscape',
+    alt:'Birthday photo 3 for Manuu',
+    caption:'Somewhere in your story',
+    note:'Some days deserve another look.',
+    tilt:-0.5, shift:3, tone:'plain', edge:'deckle', noteTilt:-1.1,
+  },
+  {
+    src:'images/roll-12/frame-04.jpg', w:1000, h:1000, shape:'square',
+    alt:'Birthday photo 4 for Manuu',
+    caption:'A little piece of joy',
+    note:'A small part of a very special story.',
+    tilt:1.2, shift:-5, tone:'aged', edge:'plain', tape:'right', corners:true, noteTilt:-0.9,
+  },
+  {
+    src:'images/roll-12/frame-05.jpg', w:800, h:1200, shape:'portrait',
+    alt:'Birthday photo 5 for Manuu',
+    caption:'One to keep near your heart',
+    note:'Keep this one close.',
+    tilt:-1.1, shift:6, tone:'plain', edge:'plain', tape:'left', noteTilt:-1.3,
+  },
+  {
+    src:'images/roll-12/frame-06.jpg', w:1200, h:800, shape:'landscape',
+    alt:'Birthday photo 6 for Manuu',
+    caption:'A lovely little memory',
+    note:'May the good feeling stay.',
+    tilt:0.6, shift:-4, tone:'warm', edge:'plain', noteTilt:-0.6,
+  },
+  {
+    src:'images/roll-12/frame-07.jpg', w:800, h:1200, shape:'portrait',
+    alt:'Birthday photo 7 for Manuu',
+    caption:'The last frame on the roll',
+    note:'One more memory to carry with you.',
+    tilt:-0.7, shift:2, tone:'aged', edge:'plain', tape:'right', noteTilt:-1.2,
+  },
+];
+
+/* ---- the final keepsake frame (set enabled:false to omit) ---- */
+const KEEPSAKE = {
+  enabled: true,
+  headline: 'Happy Birthday, Manuu',
+  message: 'May the year ahead bring bright plans, good people, and plenty of small moments that feel unmistakably yours.',
+  signoff: 'With care, and the happiest of birthdays.',
+  place: 'Made with care for Manuu',
+  date: '',
+  caption: 'A birthday wish at the end of the roll',
+  tilt: 1.1, shift: -3,
+};
+
+/* ================================================================
+   Scroll engine — sticky stage, dwell-eased mapping, inertia lerp.
+   Reads scroll position only; never blocks page scrolling.
+   ================================================================ */
+function createPhotoReel(section, photos, keepsake){
+  const frames = photos.map(p => ({ kind:'photo', ...p }));
+  if (keepsake && keepsake.enabled) frames.push({ kind:'keepsake', ...keepsake });
+  const n = frames.length;
+  section.style.setProperty('--n', n);
+
+  const stage    = section.querySelector('.reel-stage');
+  const winEl    = section.querySelector('.reel-window');
+  const strip    = section.querySelector('.reel-strip');
+  const countEl  = section.querySelector('.reel-count');
+  const capEl    = section.querySelector('.reel-caption');
+  const ticksEl  = section.querySelector('.reel-ticks');
+  const listEl   = section.querySelector('[data-reel-list]');
+  const liveEl   = section.querySelector('[data-reel-live]');
+  const buttons  = [...section.querySelectorAll('.reel-btn')];
+
+  const pad2  = v => String(v).padStart(2,'0');
+  const clamp = (v,a,b) => Math.min(b, Math.max(a, v));
+  const easeInOutCubic = x => x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3)/2;
+
+  const describe = i => {
+    const f = frames[i];
+    return f.kind === 'photo'
+      ? `Frame ${i + 1} of ${n}: ${f.caption}. ${f.alt}.`
+      : `Frame ${i + 1} of ${n}: ${f.caption}. ${f.headline}. ${f.message} ${f.signoff}`;
+  };
+
+  /* ---- build one frame (photo print or keepsake card) ---- */
+  function buildFrame(f, idx){
+    const num = pad2(idx + 1);
+    const fig = document.createElement('figure');
+
+    if (f.kind === 'photo'){
+      fig.className = `print print--${f.shape}`;
+      const tape = f.tape === 'both'
+        ? '<span class="print__tape print__tape--left"></span><span class="print__tape print__tape--right"></span>'
+        : f.tape ? `<span class="print__tape print__tape--${f.tape}"></span>` : '';
+      const paperCls = ['print__paper'];
+      if (f.tone && f.tone !== 'plain') paperCls.push(`print__paper--${f.tone}`);
+      if (f.edge && f.edge !== 'plain') paperCls.push(`print__paper--${f.edge}`);
+      const mounts = f.corners
+        ? '<span class="print__mount print__mount--tl"></span><span class="print__mount print__mount--tr"></span><span class="print__mount print__mount--bl"></span><span class="print__mount print__mount--br"></span>'
+        : '';
+      fig.innerHTML = `
+        <span class="print__rail">PORTRA 400 \u2014 ${num}A</span>
+        <div class="${paperCls.join(' ')}">
+          ${tape}
+          <div class="print__img">
+            <img src="${f.src}" alt="${f.alt}" width="${f.w}" height="${f.h}"
+                 loading="${idx > 1 ? 'lazy' : 'eager'}" decoding="async">
+            ${mounts}
+            <span class="print__date">${f.date || ''}</span>
+          </div>
+        </div>
+        <figcaption class="print__cap">
+          <span class="print__num">${num}</span>${f.caption}
+          ${f.note  ? `<span class="print__note" style="--note-tilt:${f.noteTilt ?? -1.1}deg">${f.note}</span>` : ''}
+          ${f.place ? `<span class="print__place">${f.place}</span>` : ''}
+        </figcaption>`;
+    } else {
+      fig.className = 'print print--card';
+      fig.innerHTML = `
+        <span class="print__rail">KEEPSAKE \u2014 ${num}A</span>
+        <div class="print__paper print__paper--warm print__paper--fold">
+          <span class="print__tape print__tape--center"></span>
+          <div class="keepsake">
+            <p class="keepsake__headline">${f.headline}</p>
+            <svg class="keepsake__flourish" viewBox="0 0 120 12" aria-hidden="true">
+              <path d="M3 8 C 18 2, 30 10, 46 6 S 74 2, 90 7 S 108 4, 117 6"
+                    fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <p class="keepsake__msg">${f.message}</p>
+            <p class="keepsake__sign">${f.signoff}</p>
+            <p class="keepsake__meta">${f.place} \u00B7 ${f.date}</p>
+          </div>
+        </div>
+        <figcaption class="print__cap"><span class="print__num">${num}</span>${f.caption}</figcaption>`;
+    }
+    return fig;
+  }
+
+  /* ---- build the strip (DOM order N→1 so it feeds downward) ---- */
+  const printEls = new Array(n), paperEls = new Array(n), capEls = new Array(n);
+
+  const endTail = document.createElement('div');
+  endTail.className = 'reel-end reel-end--tail'; endTail.textContent = '— TAIL OF ROLL —';
+  strip.appendChild(endTail);
+
+  for (let idx = n - 1; idx >= 0; idx--){
+    const fig = buildFrame(frames[idx], idx);
+    strip.appendChild(fig);
+    printEls[idx] = fig;
+    paperEls[idx] = fig.querySelector('.print__paper');
+    capEls[idx]   = fig.querySelector('.print__cap');
+  }
+
+  const endLeader = document.createElement('div');
+  endLeader.className = 'reel-end reel-end--leader'; endLeader.textContent = '— LEADER \u00B7 START OF ROLL —';
+  strip.appendChild(endLeader);
+
+  /* local-file fallback: if an image is missing, show a quiet pending state */
+  strip.querySelectorAll('img').forEach(img => {
+    const markMissing = () => {
+      const box = img.closest('.print__img');
+      if (!box || box.classList.contains('is-missing')) return;
+      box.classList.add('is-missing');
+      const label = document.createElement('span');
+      label.className = 'print__pending';
+      label.textContent = 'Photo pending · your image will go here';
+      box.appendChild(label);
+    };
+    img.addEventListener('error', markMissing);
+    if (img.complete && img.naturalWidth === 0) markMissing();
+  });
+
+  /* progress ticks + accessible mirror list */
+  frames.forEach((f, i) => {
+    const t = document.createElement('span'); t.className = 'reel-tick'; ticksEl.appendChild(t);
+    const li = document.createElement('li'); li.textContent = describe(i); listEl.appendChild(li);
+  });
+  const ticks = [...ticksEl.children];
+
+  /* ---- state ---- */
+  const metrics = { top:0, range:1, winH:1, centers:[], y:[] };
+  const rmq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let reduced = rmq.matches;
+  const onRm = e => { reduced = e.matches; };
+  try { rmq.addEventListener('change', onRm); } catch(_) { rmq.addListener && rmq.addListener(onRm); }
+
+  let cur = null, tilt = 0, rafId = 0, lastFocus = -1;
+  let lastDrawCur = NaN, lastDrawTilt = NaN;
+  const lastC = new Array(n).fill(-1);
+
+  function measure(){
+    const rect = section.getBoundingClientRect();
+    metrics.top  = rect.top + window.scrollY;
+    metrics.range = Math.max(1, section.offsetHeight - stage.offsetHeight);
+    metrics.winH  = winEl.clientHeight;
+    metrics.centers = paperEls.map(el => el.offsetTop + el.offsetHeight/2);  // centre the print itself
+    metrics.y = metrics.centers.map(c => metrics.winH/2 - c);
+    cur = null; lastDrawCur = NaN; lastFocus = -1;
+  }
+
+  /* scroll → continuous frame index, with a dwell hold on each frame */
+  const HOLD = 0.46;
+  function targetForScroll(sy){
+    const p = clamp((sy - metrics.top) / metrics.range, 0, 1);
+    const t = p * (n - 1);
+    const i = Math.min(Math.floor(t), n - 2);
+    const f = n === 1 ? 0 : t - i;
+    const g = n === 1 ? 0 : (f <= HOLD ? 0 : easeInOutCubic((f - HOLD) / (1 - HOLD)));
+    return { y: metrics.y[i] + (metrics.y[i + 1] - metrics.y[i]) * g, te: i + g };
+  }
+
+  /* prints "develop" as they reach the gate; deckle frames carry a drop-shadow */
+  function develop(){
+    const half = metrics.winH / 2;
+    for (let i = 0; i < n; i++){
+      const c = clamp(1 - Math.abs((cur + metrics.centers[i]) - half) / half, 0, 1);
+      if (lastC[i] !== -1 && Math.abs(c - lastC[i]) < 0.012) continue;
+      lastC[i] = c;
+      const f = frames[i];
+      const s = reduced ? 1 : 0.97 + 0.03 * c;
+      paperEls[i].style.transform =
+        `rotate(${f.tilt || 0}deg) translateX(${f.shift || 0}px) scale(${s.toFixed(4)})`;
+      const shadow = f.edge === 'deckle'
+        ? 'drop-shadow(0 1px 1px rgba(56,42,18,.3)) drop-shadow(0 9px 12px rgba(56,42,18,.22)) '
+        : '';
+      paperEls[i].style.filter =
+        shadow + `brightness(${(0.88 + 0.12*c).toFixed(3)}) saturate(${(0.85 + 0.15*c).toFixed(3)})`;
+      capEls[i].style.opacity = (0.3 + 0.7*c).toFixed(3);
+    }
+  }
+
+  function updateFocus(idx){
+    lastFocus = idx;
+    countEl.textContent = `${pad2(idx + 1)} / ${pad2(n)}`;
+    capEl.textContent = frames[idx].caption;
+    capEl.classList.remove('cap-in'); void capEl.offsetWidth; capEl.classList.add('cap-in');
+    ticks.forEach((t, i) => t.classList.toggle('is-on', i === idx));
+    buttons[0].disabled = idx === 0;
+    buttons[1].disabled = idx === n - 1;
+    liveEl.textContent = describe(idx);
+  }
+
+  function tick(){
+    rafId = requestAnimationFrame(tick);
+    const tgt = targetForScroll(window.scrollY);
+    if (cur === null) cur = tgt.y;
+    const prev = cur;
+    cur += (tgt.y - cur) * (reduced ? 1 : 0.14);           // gentle paper-drag inertia
+    if (Math.abs(tgt.y - cur) < 0.05) cur = tgt.y;
+    const v = cur - prev;
+    const targetTilt = reduced ? 0 : clamp(-v * 0.015, -1.6, 1.6);  // feed-velocity tilt
+    tilt += (targetTilt - tilt) * 0.12;
+    if (Math.abs(tilt) < 0.02 && targetTilt === 0) tilt = 0;
+
+    if (cur === lastDrawCur && tilt === lastDrawTilt) return;   // settled: no style writes
+    lastDrawCur = cur; lastDrawTilt = tilt;
+    strip.style.transform = `translate(-50%, ${cur.toFixed(2)}px) rotate(${tilt.toFixed(3)}deg)`;
+    develop();
+    const idx = Math.round(clamp(tgt.te, 0, n - 1));
+    if (idx !== lastFocus) updateFocus(idx);
+  }
+
+  function goTo(i){
+    i = clamp(i, 0, n - 1);
+    window.scrollTo({
+      top: metrics.top + metrics.range * (n === 1 ? 0 : i / (n - 1)),
+      behavior: reduced ? 'auto' : 'smooth',
+    });
+  }
+
+  /* keyboard: only intercepts when a move is possible — never traps */
+  function onKey(e){
+    const idx = lastFocus < 0 ? 0 : lastFocus;
+    let ni = null;
+    switch (e.key){
+      case 'ArrowDown': case 'ArrowRight': case 'PageDown': ni = idx + 1; break;
+      case 'ArrowUp':   case 'ArrowLeft':  case 'PageUp':   ni = idx - 1; break;
+      case 'Home': ni = 0; break;
+      case 'End':  ni = n - 1; break;
+      default: return;
+    }
+    ni = clamp(ni, 0, n - 1);
+    if (ni === idx) return;          // at either end → fall through to normal page scroll
+    e.preventDefault();
+    goTo(ni);
+  }
+  const onBtn = e => goTo((lastFocus < 0 ? 0 : lastFocus) + Number(e.currentTarget.dataset.dir));
+
+  /* rAF runs only while the section is anywhere near the viewport */
+  const io = new IntersectionObserver(entries => {
+    const vis = entries[0].isIntersecting;
+    section.classList.toggle('is-inview', vis);
+    if (vis && !rafId) rafId = requestAnimationFrame(tick);
+    if (!vis && rafId){ cancelAnimationFrame(rafId); rafId = 0; }
+  }, { rootMargin: '15% 0px 15% 0px' });
+  io.observe(section);
+
+  const ro = new ResizeObserver(() => measure());
+  ro.observe(strip);
+
+  let rt;
+  const onResize = () => { clearTimeout(rt); rt = setTimeout(measure, 120); };
+
+  stage.addEventListener('keydown', onKey);
+  window.addEventListener('resize', onResize);
+  buttons.forEach(b => b.addEventListener('click', onBtn));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+
+  measure();
+  tick();          // paint correct state immediately, even offscreen
+
+  /* full teardown for SPA/framework unmounts */
+  function destroy(){
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = 0;
+    io.disconnect(); ro.disconnect();
+    clearTimeout(rt);
+    stage.removeEventListener('keydown', onKey);
+    window.removeEventListener('resize', onResize);
+    buttons.forEach(b => b.removeEventListener('click', onBtn));
+    try { rmq.removeEventListener('change', onRm); } catch(_) { rmq.removeListener && rmq.removeListener(onRm); }
+  }
+
+  return { goTo, destroy, remeasure: measure };
+}
+
+const photoReel = createPhotoReel(document.querySelector('[data-photo-reel]'), PHOTOS, KEEPSAKE);
+/* In a framework, call photoReel.destroy() on unmount. */
+</script>
+</body>
+</html>

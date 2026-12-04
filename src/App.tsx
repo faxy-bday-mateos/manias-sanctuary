@@ -7,7 +7,6 @@ import { ClosingWish } from './sections/ClosingWish'
 import { ButterflyGarden } from './sections/ButterflyGarden'
 import { HundredOrgans, HundredWishes } from './sections/Experiences'
 import { OpenWhenLetters } from './sections/OpenWhenLetters'
-import { BirthdayCountdown, isBirthdayToday } from './sections/BirthdayCountdown'
 import { birthdayContent } from './birthdayContent'
 import { recordInteraction, recordPageVisit } from './activityTracker'
 
@@ -52,7 +51,6 @@ type AppPage = PageId | 'world' | 'home' | 'admin'
 
 function App() {
   const [page, setPage] = useState<AppPage>(() => readPage())
-  const [birthdayIsToday, setBirthdayIsToday] = useState(() => isBirthdayToday())
   const [skyCleanView, setSkyCleanView] = useState(false)
   const observatoryFrame = useRef<HTMLIFrameElement>(null)
   const mainContent = useRef<HTMLElement>(null)
@@ -173,12 +171,9 @@ function App() {
         {page !== 'seasons' && <a className="site-brand" href={isAdminPath ? '/' : '#/'} aria-label="Manuu's birthday home">✦ <span>for Manuu</span></a>}
         {page !== 'home' && <button className="back-home" type="button" onClick={goHome}>← Birthday home</button>}
       </header>}
-      {birthdayContent.countdown.enabled && !birthdayIsToday && (
-        <BirthdayCountdown onComplete={() => setBirthdayIsToday(true)} />
-      )}
       {page === 'home' ? (
         <div className="birthday-home birthday-home--landing">
-          <Hero birthdayMode={birthdayIsToday} />
+          <Hero birthdayMode />
           <BirthdayMessage />
           <HomeKeepsake />
         </div>
